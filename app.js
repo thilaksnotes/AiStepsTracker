@@ -5,28 +5,106 @@ let chart;
 
 document.getElementById("date").valueAsDate = new Date();
 
-async function loadCloudData(){
-showLoading("Loading step history...");
-try{
 
-const response = await fetch(API_URL);
+async function loadCloudData() {
 
-entries = await response.json();
+    showLoading("Loading step history...");
 
-entries.sort((a,b)=>
-new Date(a.date)-new Date(b.date)
-);
+    const maxRetries = 3;
+    let lastError;
 
-renderDashboard();
-loadDateData();
-hideLoading();
-}catch(err){
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
 
-console.error(err);
+        const controller = new AbortController();
 
-alert("Unable to load cloud data.");
-hideLoading();
-}
+        const timeoutId = setTimeout(() => {
+            controller.abort();
+        }, 15000);
+
+        try {
+
+            console.log(
+                `Loading cloud data - Attempt ${attempt}`
+            );
+
+            const response = await fetch(API_URL, {
+                method: "GET",
+                cache: "no-store",
+                signal: controller.signal
+            });
+
+            clearTimeout(timeoutId);
+
+            if (!response.ok) {
+                throw new Error(
+                    `HTTP Error: ${response.status}`
+                );
+            }
+
+            const data = await response.json();
+
+            if (!Array.isArray(data)) {
+                throw new Error(
+                    "Invalid response format"
+                );
+            }
+
+            entries = data;
+
+            entries.sort((a, b) =>
+                new Date(a.date) - new Date(b.date)
+            );
+
+            renderDashboard();
+
+            loadDateData();
+
+            hideLoading();
+
+            console.log(
+                `Cloud data loaded successfully on attempt ${attempt}`
+            );
+
+            return;
+
+        } catch (err) {
+
+            clearTimeout(timeoutId);
+
+            lastError = err;
+
+            console.error(
+                `Load attempt ${attempt} failed:`,
+                err
+            );
+
+            if (attempt < maxRetries) {
+
+                showLoading(
+                    `Connection slow. Retrying (${attempt + 1}/${maxRetries})...`
+                );
+
+                await new Promise(resolve =>
+                    setTimeout(resolve, 1500 * attempt)
+                );
+
+            }
+
+        }
+
+    }
+
+    hideLoading();
+
+    console.error(
+        "All cloud loading attempts failed:",
+        lastError
+    );
+
+    alert(
+        "Unable to load cloud data. Please check your internet connection and try again."
+    );
+
 }
 function getAdjustedZeppSteps(rawZepp){
 
