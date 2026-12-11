@@ -318,12 +318,19 @@ function renderPeriodBreakdowns(referenceDate) {
         const total = entries.reduce((sum, e) =>
             e.date >= startKey && e.date <= endKey ? sum + e.total : sum, 0);
 
-        const label = `${formatShortDate(weekStart)} – ${formatShortDate(weekEnd)}`;
+        // Show the full Sunday–Saturday range on every tile so the week
+        // boundary is explicit. The current week's total is counted only
+        // through the selected date; previous weeks include all seven days.
+        const weekSaturday = addDays(weekStart, 6);
+        const weekLabel = `${weekStart.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" })} – ${weekSaturday.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" })}`;
+        const note = offset === 0
+            ? `Current week · through ${formatShortDate(referenceDate)}`
+            : "Sunday–Saturday · Total steps";
         weekContainer.insertAdjacentHTML("beforeend", `
             <div class="stat-box">
-                <div class="stat-title">${offset === 0 ? "Current Week" : label}</div>
+                <div class="stat-title">${weekLabel}</div>
                 <div class="stat-value">${total.toLocaleString()}</div>
-                <div class="stat-note">${offset === 0 ? label : "Total steps"}</div>
+                <div class="stat-note">${note}</div>
             </div>
         `);
     }
