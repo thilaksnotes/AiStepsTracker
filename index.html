@@ -60,7 +60,7 @@
     readonly
 >
 <label>Daily Goal</label>
-<input type="number" id="goal" value="10000">
+<input type="number" id="goal" value="9000" min="1" step="1">
 
 <button onclick="saveEntry()">
 Save To Google Sheets
@@ -111,6 +111,62 @@ Save To Google Sheets
 </div>
 
 <div class="card">
+<h3>Monthly Steps</h3>
+<div class="stats-grid period-stats-grid" id="monthlyBreakdown"></div>
+</div>
+
+<div class="card">
+<h3>Weekly Steps</h3>
+<div class="stats-grid period-stats-grid" id="weeklyBreakdown"></div>
+<div class="stat-note">Weeks run Sunday–Saturday. The selected week is counted through the selected date.</div>
+</div>
+
+<div class="card">
+<h3>Activity Insights</h3>
+<div class="stats-grid">
+    <div class="stat-box">
+        <div class="stat-title">Goal Achievement (Last 30 Days)</div>
+        <div class="stat-value" id="goalAchievementRate">—</div>
+        <div class="stat-note" id="goalAchievementNote">Based on recorded days</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-title">30-Day Daily Average</div>
+        <div class="stat-value" id="thirtyDayAverage">—</div>
+        <div class="stat-note">Includes days with no entry as zero</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-title">Cycling Distance (Selected Month)</div>
+        <div class="stat-value" id="monthlyCyclingDistance">—</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-title">Most Active Weekday</div>
+        <div class="stat-value" id="mostActiveWeekday">—</div>
+        <div class="stat-note" id="mostActiveWeekdayNote">Average steps per recorded day</div>
+    </div>
+</div>
+</div>
+
+<div class="card">
+<h3>Personal Records</h3>
+<div class="stats-grid">
+    <div class="stat-box">
+        <div class="stat-title">Best Walking Day</div>
+        <div class="stat-value" id="bestWalkingDay">—</div>
+        <div class="stat-note" id="bestWalkingDayNote">Samsung + Zepp steps</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-title">Longest Goal Streak</div>
+        <div class="stat-value" id="longestGoalStreak">0 days</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-title">Highest Weekly Total</div>
+        <div class="stat-value" id="highestWeeklyTotal">—</div>
+        <div class="stat-note" id="highestWeeklyTotalNote">Sunday–Saturday</div>
+    </div>
+</div>
+</div>
+
+<div class="card">
 <h3>AI Insights</h3>
 <div id="aiInsights"></div>
 </div>
@@ -137,7 +193,20 @@ Save To Google Sheets
 
 <div class="card">
 <h3>Calendar Heatmap</h3>
+<div class="heatmap-range" id="heatmapRange"></div>
+<div class="heatmap-weekdays" aria-hidden="true">
+    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+</div>
 <div id="heatmap" class="heatmap"></div>
+<div class="heatmap-legend">
+    <span>Less</span>
+    <i class="legend-level level-0"></i>
+    <i class="legend-level level-1"></i>
+    <i class="legend-level level-2"></i>
+    <i class="legend-level level-3"></i>
+    <i class="legend-level level-4"></i>
+    <span>More</span>
+</div>
 </div>
 
 <div class="card">
@@ -146,7 +215,7 @@ Save To Google Sheets
 
 </div>
 
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 
 </body>
 </html>

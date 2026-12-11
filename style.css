@@ -203,3 +203,115 @@ grid-template-columns:1fr;
     transform:rotate(360deg);
   }
 }
+
+
+/* Recent activity statistics */
+.recent-stats-grid{
+    margin-top:12px;
+}
+
+.stat-note{
+    margin-top:6px;
+    color:#9ca3af;
+    font-size:11px;
+}
+
+/* Six-week calendar heatmap */
+.heatmap-range{
+    color:#9ca3af;
+    font-size:12px;
+    margin:4px 0 10px;
+    text-align:right;
+}
+
+.heatmap-weekdays{
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:5px;
+    margin-bottom:5px;
+    color:#9ca3af;
+    font-size:10px;
+    text-align:center;
+}
+
+.heatmap{
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:5px;
+    margin-top:0;
+}
+
+.heat-day{
+    aspect-ratio:1/1;
+    min-width:0;
+    border-radius:5px;
+    background:rgba(148,163,184,0.14);
+}
+
+.heat-day-future{
+    background:rgba(55,65,81,0.35);
+    border:1px dashed rgba(156,163,175,0.18);
+}
+
+.heatmap-legend{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:5px;
+    margin-top:10px;
+    color:#9ca3af;
+    font-size:10px;
+}
+
+.legend-level{
+    width:11px;
+    height:11px;
+    border-radius:3px;
+    display:inline-block;
+}
+
+.level-0{background:rgba(148,163,184,0.14);}
+.level-1{background:rgba(16,185,129,0.25);}
+.level-2{background:rgba(16,185,129,0.45);}
+.level-3{background:rgba(16,185,129,0.70);}
+.level-4{background:rgba(16,185,129,1);}
+
+@media(max-width:480px){
+    .recent-stats-grid{
+        grid-template-columns:1fr 1fr;
+    }
+    .stat-value{
+        font-size:20px;
+    }
+    .heatmap-weekdays,
+    .heatmap{
+        gap:4px;
+    }
+}
+
+
+/* Monthly and weekly breakdown tiles */
+.period-stats-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    margin-top:12px;
+}
+.period-stats-grid .stat-box{
+    min-width:0;
+    padding:12px 8px;
+}
+.period-stats-grid .stat-title{
+    font-weight:600;
+    color:#f3f4f6;
+}
+.period-stats-grid .stat-value{
+    font-size:19px;
+    overflow-wrap:anywhere;
+}
+.period-stats-grid .stat-note{
+    font-size:10px;
+}
+@media(max-width:480px){
+    .period-stats-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}

@@ -888,3 +888,57 @@ Future developers should prioritize:
 
 The date normalization system is the most critical backend fix in the project.
 
+
+
+---
+
+# 15. Recent dashboard enhancements
+
+## Default daily goal
+The default goal for new dates is 9,000 steps. This is configured in `app.js` as `DEFAULT_GOAL = 9000` and in `index.html` as the initial value of the goal input. Existing saved rows retain their stored goal.
+
+## Recent Activity Totals
+The dashboard includes two additional statistics:
+
+- **Last 6 Months Total:** Sum of daily totals from the first day of the month five months before the selected date through the selected date. This includes the selected/current month.
+- **Last 6 Weeks Total:** Sum from the Sunday starting five weeks before the selected date's current Sunday, through the selected date. This includes the current Sunday-to-Saturday week, but does not include future days.
+
+Both metrics include cycling-equivalent steps because they use the saved daily `total`.
+
+## Six-week calendar heatmap
+The heatmap displays exactly six calendar weeks (42 day cells), aligned Sunday through Saturday. The six-week window starts on the Sunday five weeks before the selected date's week. Future dates in the selected week are shown as muted placeholders. Each completed/past day displays its daily total intensity; hovering/tapping a cell title shows its date and steps.
+
+## Selected-date behavior
+The dashboard analytics use the date selected in the date input as their reference date. Changing the selected date refreshes the chart, heatmap, monthly total, six-month total, six-week total, weekly averages, streak, leaderboard-independent insights, and form values.
+
+## Suggested future statistics
+Potential additions that are useful without making the dashboard crowded:
+1. Goal completion rate over the last 30 days (days meeting that day's saved goal / days elapsed).
+2. Average daily steps over the last 30 days.
+3. Walking-only personal best (already represented by the leaderboard).
+4. Total cycling distance over the last 30 days.
+5. Most active weekday, based on average steps for each weekday.
+
+
+## 9. Monthly, Weekly, and Additional Analytics
+
+The dashboard now displays six individual monthly tiles and six individual weekly tiles.
+
+- Monthly tiles are ordered newest to oldest. The selected month is counted through the selected date; the five earlier months include their full calendar month.
+- Weekly tiles use Sunday–Saturday boundaries. The selected week is counted through the selected date; the five earlier weeks include their full week.
+- Monthly and weekly totals include walking and cycling steps.
+
+### Activity Insights
+
+- **Goal achievement rate:** percentage of recorded days in the 30-day window that met or exceeded that day's saved goal. Days without an entry are excluded from the percentage denominator.
+- **30-day daily average:** total steps in the 30-day window divided by 30; days without an entry count as zero.
+- **Monthly cycling distance:** sum of cycling distance for the selected month through the selected date.
+- **Most active weekday:** weekday with the highest average total steps per recorded day, using entries up to the selected date.
+
+### Personal Records
+
+- **Best walking day:** highest Samsung + adjusted Zepp total, excluding cycling steps.
+- **Longest goal streak:** longest sequence of consecutive calendar dates with a recorded entry meeting its goal. A missing date breaks the streak.
+- **Highest weekly total:** highest total in a completed Sunday–Saturday week. This includes walking and cycling steps.
+
+All these values recalculate when the selected date changes. No Google Apps Script or Google Sheets schema changes are required.
